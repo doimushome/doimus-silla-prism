@@ -1,0 +1,39 @@
+{
+  "schema": {
+    "type": "object",
+    "required": ["brokerUrl"],
+    "properties": {
+      "brokerUrl": {
+        "type": "string",
+        "title": "MQTT broker URL",
+        "placeholder": "mqtt://192.168.1.10:1883",
+        "description": "URL of the MQTT broker the Prism is configured to use (the same broker set in the Silla app)."
+      },
+      "username": {
+        "type": "string",
+        "title": "MQTT username",
+        "advanced": true,
+        "description": "Optional username for the MQTT broker."
+      },
+      "password": {
+        "type": "string",
+        "title": "MQTT password",
+        "format": "password",
+        "advanced": true,
+        "description": "Stored encrypted on your hub; used only to connect to your MQTT broker."
+      },
+      "baseTopic": {
+        "type": "string",
+        "title": "Base topic",
+        "default": "prism",
+        "advanced": true,
+        "description": "Topic prefix configured in the Silla app (default prism)."
+      },
+      "name": {
+        "type": "string",
+        "title": "Name",
+        "default": "Silla Prism"
+      }
+    }
+  }
+}

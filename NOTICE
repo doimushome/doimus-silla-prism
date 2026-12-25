@@ -1,0 +1,15 @@
+doimus-silla-prism is an independent implementation for the Doimus native plugin
+API of the Silla Prism MQTT protocol. The implementation was written against the
+vendor's protocol topics and payloads (facts about the device).
+
+Protocol references:
+- Home Assistant silla_prism integration (Apache-2.0) — https://github.com/home-assistant/core/tree/dev/homeassistant/components/silla_prism
+  Copyright (c) Home Assistant contributors
+  Referred to the Home Assistant integration for the entity model and status vocabulary; independent reimplementation for the Doimus plugin API. No upstream code included.
+- pysillaprism (MIT) — https://github.com/ebaschiera/pysillaprism
+  Copyright (c) Ermanno Baschiera
+  Referred to pysillaprism for the Prism MQTT topic names, parsing rules and command payloads; independent reimplementation for the Doimus plugin API. No upstream code included.
+
+The Doimus plugin API replaces Home Assistant's config flow and MQTT integration;
+the MQTT subscription, state mapping and UI descriptor were written for Node.js
+and the Doimus hub.

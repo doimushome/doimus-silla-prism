@@ -1,0 +1,37 @@
+{
+  "name": "doimus-silla-prism",
+  "version": "0.1.0",
+  "description": "Doimus plugin for Silla Prism EV chargers over their native MQTT protocol",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-silla-prism.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-silla-prism/issues",
+  "homepage": "https://github.com/doimushome/doimus-silla-prism#readme",
+  "keywords": [
+    "doimus",
+    "plugin",
+    "silla",
+    "prism",
+    "ev",
+    "charger",
+    "wallbox",
+    "mqtt"
+  ],
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.15.0"
+  }
+}
