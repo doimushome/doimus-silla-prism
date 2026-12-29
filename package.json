@@ -1,6 +1,6 @@
 {
   "name": "doimus-silla-prism",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Doimus plugin for Silla Prism EV chargers over their native MQTT protocol",
   "license": "MIT",
   "author": "Matteo Crippa",
