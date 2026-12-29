@@ -89,8 +89,7 @@ function readConfig(raw) {
 }
 
 function emit(current, patch) {
-  if (!current || current.stopped || !patch) return;
-  if (!Object.keys(patch).length) return;
+  if (!current || current.stopped) return;
   try {
     current.api.updateDeviceState(current.deviceId, patch);
   } catch (_) {}
@@ -131,7 +130,7 @@ function handleMqttMessage(current, topic, payload) {
 }
 
 async function testConfig() {
-  const cfg = readConfig(savedApi && typeof savedApi.getConfig === "function" ? savedApi.getConfig() : {});
+  const cfg = readConfig(savedApi?.getConfig?.());
   if (!cfg.brokerUrl) return { ok: false, message: "Enter the MQTT broker URL first." };
   return new Promise((resolve) => {
     let done = false;
@@ -309,11 +308,9 @@ function setConfig(config) {
 function stop() {
   if (active) {
     active.stopped = true;
-    if (active.client && typeof active.client.end === "function") {
-      try {
-        active.client.end(true);
-      } catch (_) {}
-    }
+    try {
+      active.client?.end(true);
+    } catch (_) {}
     active = null;
   }
   if (disposeCommand) {
